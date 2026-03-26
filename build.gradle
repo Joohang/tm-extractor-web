@@ -1,0 +1,53 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.4'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.master.auto'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// 1. Spring Boot Web (사용자 인터페이스)
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	// 2. Data Persistence (DB 연동)
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+
+	// 3. AWS Infrastructure (S3 연동)
+	implementation 'io.awspring.cloud:spring-cloud-starter-aws:2.4.4'
+
+	// 4. OCR Engine (핵심 로직 부품)
+	implementation 'net.sourceforge.tess4j:tess4j:5.8.0'
+	implementation 'org.apache.pdfbox:pdfbox:2.0.27'
+
+	// 5. Developer Tools (생산성 향상)
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	// 6. Test (검증 도구)
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    # 🎯 [RDS 엔드포인트]:[포트]/[스키마이름] 순서입니다!
+    url: jdbc:mysql://tm-extractor-db.cli2qmw4up3x.ap-northeast-2.rds.amazonaws.com:3306/tm_db
+    username: admin
+    password: hangd0907
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # 🎯 ddl-auto: update (Entity를 보고 테이블을 자동으로 만들거나 고침)
+      ddl-auto: update
+    show-sql: true # 🎯 쿼리 날아가는 거 구경하기 ㅋㅋㅋㅋ
